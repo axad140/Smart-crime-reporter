@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>File a report &mdash; Smart Crime Reporter</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">&#128737;</span> Smart Crime Reporter</a>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="report.html">File a report</a></li>
+      <li><a href="track.html">Track my case</a></li>
+      <li><a href="dashboard.html">Case dashboard</a></li>
+      <li><a href="insights.html">Crime insights</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="container" style="max-width:640px;">
+
+    <div id="form-view">
+      <h1 style="font-size:28px;">File a report</h1>
+      <p class="hint" style="font-size:14px; margin-bottom:24px;">&#128274; No name or account required. Only what you enter below is stored, in this browser.</p>
+
+      <form id="report-form">
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">Select a category</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">What happened</label>
+          <textarea id="description" rows="5" placeholder="Describe what you saw &mdash; time, people involved, what happened."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Severity</label>
+          <div class="severity-row" id="severity-row"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="area">Area or landmark (optional)</label>
+          <input type="text" id="area" placeholder="e.g. Near Liberty Market">
+        </div>
+
+        <div class="form-group">
+          <label>Precise location (optional)</label>
+          <div class="geo-row">
+            <button type="button" class="btn btn-outline btn-sm" id="geo-btn">&#128205; Use my current location</button>
+            <span class="hint" id="geo-result"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Evidence (optional)</label>
+          <label class="dropzone">
+            &#128206; <span>Attach photos, video, or documents</span>
+            <input type="file" id="evidence" multiple hidden>
+          </label>
+          <div class="file-list" id="file-list"></div>
+        </div>
+
+        <div id="form-error" class="error-text" style="display:none;"></div>
+
+        <button type="submit" class="btn btn-danger" style="margin-top:6px;">Submit report</button>
+      </form>
+    </div>
+
+    <div id="confirm-view" style="display:none;">
+      <div class="confirm-icon">&#10003;</div>
+      <h1 style="font-size:26px;">Report received</h1>
+      <p>Save your tracking code below. It's the only way to check on this case later &mdash; it isn't stored against your name, account, or device.</p>
+      <div class="ticket-box">
+        <div>
+          <span class="stat-label">Case ID</span>
+          <div class="mono-big" id="out-case-id"></div>
+        </div>
+        <div>
+          <span class="stat-label">Tracking code</span>
+          <div class="mono-big" id="out-tracking-code"></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="track.html" class="btn btn-outline">Track this case</a>
+        <button class="btn btn-primary" id="reset-btn">File another report</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Smart Crime Reporter &mdash; student capstone prototype.</span>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

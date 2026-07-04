@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case dashboard &mdash; Smart Crime Reporter</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">&#128737;</span> Smart Crime Reporter</a>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="report.html">File a report</a></li>
+      <li><a href="track.html">Track my case</a></li>
+      <li><a href="dashboard.html">Case dashboard</a></li>
+      <li><a href="insights.html">Crime insights</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <h1 style="font-size:28px;">Case dashboard</h1>
+    <p class="hint" style="font-size:14px;">Staff view for demo purposes &mdash; no login required in this prototype.</p>
+    <p id="case-count" style="margin-bottom:8px; font-size:14px; color:var(--text-dim);"></p>
+
+    <div class="filters">
+      <div class="search-wrap">
+        <input type="search" id="search-input" placeholder="Search by case ID or tracking code">
+      </div>
+      <select id="status-filter">
+        <option value="all">All statuses</option>
+      </select>
+      <select id="category-filter">
+        <option value="all">All categories</option>
+      </select>
+    </div>
+
+    <div id="board-list"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Smart Crime Reporter &mdash; student capstone prototype.</span>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

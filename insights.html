@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crime insights &mdash; Smart Crime Reporter</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand"><span class="brand-mark">&#128737;</span> Smart Crime Reporter</a>
+    <button class="nav-toggle" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="report.html">File a report</a></li>
+      <li><a href="track.html">Track my case</a></li>
+      <li><a href="dashboard.html">Case dashboard</a></li>
+      <li><a href="insights.html">Crime insights</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="container">
+    <h1 style="font-size:28px;">Crime trend insights</h1>
+    <p class="hint" style="font-size:14px; max-width:640px;">
+      Pattern-based analysis of submitted reports &mdash; category volume, a 14-day trend line, and the
+      most frequently named area. This is a rules-based summary of the data on file, not a predictive model.
+    </p>
+
+    <div class="grid-4" style="margin:24px 0 32px;">
+      <div class="stat-card"><span class="stat-label">7-day trend</span><span class="stat-value" id="stat-trend">&mdash;</span></div>
+      <div class="stat-card"><span class="stat-label">Open critical cases</span><span class="stat-value" id="stat-critical">0</span></div>
+      <div class="stat-card"><span class="stat-label">Reporting hotspot</span><span class="stat-value" id="stat-hotspot" style="font-size:17px;">&mdash;</span></div>
+      <div class="stat-card"><span class="stat-label">Leading category</span><span class="stat-value" id="stat-category" style="font-size:17px;">&mdash;</span></div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Reports by category</h3>
+      <canvas id="category-chart" height="90"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Reports over the last 14 days</h3>
+      <canvas id="trend-chart" height="80"></canvas>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <span>Smart Crime Reporter &mdash; student capstone prototype.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/insights.js"></script>
+</body>
+</html>
